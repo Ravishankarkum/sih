@@ -1,9 +1,10 @@
-import React, { useState, useEffect } from 'react';
-import { Link, useNavigate, useLocation } from 'react-router-dom';
-import { Mail, Lock, Loader2 } from 'lucide-react';
-import { authAPI } from '../services/api';
-import { useLanguage } from '../contexts/LanguageContext';
+import { Loader2, Lock, Mail } from 'lucide-react';
+import React, { useEffect, useState } from 'react';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
+import farmBg from '../assets/farm-bg.jpg'; // ✅ Import from src/assets
 import { useAuth } from '../contexts/AuthContext';
+import { useLanguage } from '../contexts/LanguageContext';
+import { authAPI } from '../services/api';
 
 const Login: React.FC = () => {
   const [email, setEmail] = useState('');
@@ -34,9 +35,8 @@ const Login: React.FC = () => {
     setIsLoading(true);
 
     try {
-      // Ensure authAPI.login returns { user, token }
       const userData = await authAPI.login({ email, password });
-      login(userData); // update context
+      login(userData);
       navigate(from, { replace: true });
     } catch (err: any) {
       console.error('Login error:', err);
@@ -52,8 +52,16 @@ const Login: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-gray-50 to-blue-50 py-12 px-4 sm:px-6 lg:px-8">
-      <div className="max-w-md w-full space-y-8 bg-white p-8 rounded-xl shadow-lg">
+    <div
+      className="min-h-screen flex items-center justify-center py-12 px-4 sm:px-6 lg:px-8"
+      style={{
+        backgroundImage: `url(${farmBg})`, // ✅ Use imported image
+        backgroundSize: 'cover',
+        backgroundPosition: 'center',
+        backgroundRepeat: 'no-repeat',
+      }}
+    >
+      <div className="max-w-md w-full space-y-8 bg-white bg-opacity-70 backdrop-blur-sm p-8 rounded-xl shadow-lg">
         <div>
           <h2 className="mt-6 text-center text-3xl font-extrabold text-gray-900">
             {t('auth.login')}
@@ -92,88 +100,65 @@ const Login: React.FC = () => {
 
         <form className="mt-8 space-y-6" onSubmit={handleSubmit}>
           <div className="rounded-md shadow-sm space-y-4">
-            <div>
-              <label htmlFor="email-address" className="sr-only">
-                {t('auth.email')}
-              </label>
-              <div className="relative">
-                <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-                  <Mail className="h-5 w-5 text-gray-400" />
-                </div>
-                <input
-                  id="email-address"
-                  name="email"
-                  type="email"
-                  autoComplete="email"
-                  required
-                  className="appearance-none relative block w-full px-3 py-3 pl-10 border border-gray-300 placeholder-gray-500 text-gray-900 rounded-lg focus:outline-none focus:ring-teal-500 focus:border-teal-500 focus:z-10 sm:text-sm"
-                  placeholder={t('auth.email')}
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                />
+            {/* Email Input */}
+            <div className="relative">
+              <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                <Mail className="h-5 w-5 text-gray-400" />
               </div>
-            </div>
-            <div>
-              <label htmlFor="password" className="sr-only">
-                {t('auth.password')}
-              </label>
-              <div className="relative">
-                <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-                  <Lock className="h-5 w-5 text-gray-400" />
-                </div>
-                <input
-                  id="password"
-                  name="password"
-                  type="password"
-                  autoComplete="current-password"
-                  required
-                  className="appearance-none relative block w-full px-3 py-3 pl-10 border border-gray-300 placeholder-gray-500 text-gray-900 rounded-lg focus:outline-none focus:ring-teal-500 focus:border-teal-500 focus:z-10 sm:text-sm"
-                  placeholder={t('auth.password')}
-                  value={password}
-                  onChange={(e) => setPassword(e.target.value)}
-                />
-              </div>
-            </div>
-          </div>
-
-          <div className="flex items-center justify-between">
-            <div className="flex items-center">
               <input
-                id="remember-me"
-                name="remember-me"
-                type="checkbox"
-                className="h-4 w-4 text-teal-600 focus:ring-teal-500 border-gray-300 rounded"
+                type="email"
+                required
+                placeholder={t('auth.email')}
+                className="block w-full px-3 py-3 pl-10 border border-gray-300 rounded-lg focus:outline-none focus:ring-teal-500 focus:border-teal-500 sm:text-sm"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
               />
-              <label htmlFor="remember-me" className="ml-2 block text-sm text-gray-900">
-                {t('auth.rememberMe')}
-              </label>
             </div>
 
-            <div className="text-sm">
-              <a href="#" className="font-medium text-teal-600 hover:text-teal-500">
-                {t('auth.forgotPassword')}?
-              </a>
+            {/* Password Input */}
+            <div className="relative">
+              <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                <Lock className="h-5 w-5 text-gray-400" />
+              </div>
+              <input
+                type="password"
+                required
+                placeholder={t('auth.password')}
+                className="block w-full px-3 py-3 pl-10 border border-gray-300 rounded-lg focus:outline-none focus:ring-teal-500 focus:border-teal-500 sm:text-sm"
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+              />
             </div>
           </div>
 
-          <div>
-            <button
-              type="submit"
-              disabled={isLoading}
-              className={`group relative w-full flex justify-center py-2 px-4 border border-transparent text-sm font-medium rounded-md text-white ${
-                isLoading ? 'bg-teal-400' : 'bg-teal-600 hover:bg-teal-700'
-              } focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-teal-500`}
-            >
-              {isLoading ? (
-                <>
-                  <Loader2 className="animate-spin -ml-1 mr-2 h-4 w-4" />
-                  {t('auth.loggingIn') || 'Logging in...'}
-                </>
-              ) : (
-                t('auth.login')
-              )}
-            </button>
+          {/* Remember & Forgot */}
+          <div className="flex items-center justify-between">
+            <label className="flex items-center text-sm">
+              <input type="checkbox" className="h-4 w-4 text-teal-600 border-gray-300 rounded" />
+              <span className="ml-2 text-gray-900">{t('auth.rememberMe')}</span>
+            </label>
+            <Link className="text-sm font-medium text-teal-600 hover:text-teal-500" to="#">
+              {t('auth.forgotPassword')}?
+            </Link>
           </div>
+
+          {/* Submit */}
+          <button
+            type="submit"
+            disabled={isLoading}
+            className={`group relative w-full flex justify-center py-2 px-4 text-sm font-medium rounded-md text-white ${
+              isLoading ? 'bg-teal-400' : 'bg-teal-600 hover:bg-teal-700'
+            } focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-teal-500`}
+          >
+            {isLoading ? (
+              <>
+                <Loader2 className="animate-spin -ml-1 mr-2 h-4 w-4" />
+                {t('auth.loggingIn') || 'Logging in...'}
+              </>
+            ) : (
+              t('auth.login')
+            )}
+          </button>
         </form>
       </div>
     </div>

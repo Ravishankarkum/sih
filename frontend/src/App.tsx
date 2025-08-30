@@ -6,18 +6,20 @@ import Header from './components/Header';
 import { AuthProvider, useAuth } from './contexts/AuthContext';
 import { LanguageProvider } from './contexts/LanguageContext';
 import AdminDashboard from './pages/AdminDashboard';
-import FarmerDashboard from './pages/FarmerDashboard';
-import Faqs from './pages/Faqs';
-import Feedback from './pages/Feedback';
 import Alerts from './pages/Alerts';
+import BiosecurityAssessment from './pages/BiosecurityAssessment';
 import ComplianceTracker from './pages/ComplianceTracker';
 import Contact from './pages/Contact';
+import Faqs from './pages/Faqs';
+import FarmData from './pages/FarmData';
+import FarmerDashboard from './pages/FarmerDashboard';
+import Feedback from './pages/Feedback';
 import Home from './pages/Home';
 import Login from './pages/Login';
 import Resources from './pages/Resources';
-import RiskChecker from './pages/RiskChecker';
 import Signup from './pages/Signup';
 import Training from './pages/Training';
+import UserProfile from './pages/UserProfile';
 
 // Protected Route component
 const ProtectedRoute: React.FC<{ children: React.ReactNode }> = ({ children }) => {
@@ -67,7 +69,7 @@ function App() {
                   path="/risk-checker"
                   element={
                     <ProtectedRoute>
-                      <RiskChecker />
+                      <BiosecurityAssessment />
                     </ProtectedRoute>
                   }
                 />
@@ -140,6 +142,22 @@ function App() {
                   element={
                     <ProtectedRoute>
                       <FarmerDashboard />
+                    </ProtectedRoute>
+                  }
+                />
+                <Route
+                  path="/profile"
+                  element={
+                    <ProtectedRoute>
+                      <UserProfile />
+                    </ProtectedRoute>
+                  }
+                />
+                <Route
+                  path="/farm-data"
+                  element={
+                    <ProtectedRoute>
+                      <FarmData />
                     </ProtectedRoute>
                   }
                 />
